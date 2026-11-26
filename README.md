@@ -1,8 +1,10 @@
-# Fonoestratonika
+# Fonoestratonika · OSC · MIDI
 
 **Español** · [English](#english)
 
-![Fonoestratonika en modo edición](docs/capturas/02-edicion.png)
+![Fonoestratonika v081 en modo instrumento](docs/capturas/08-instrumento.png)
+
+> **Variante instrumento.** Este repo es la versión de Fonoestratonika pensada para que un músico la toque en vivo (morph XY, armonía desde el teclado, patrón tipo arpegiador y set de MIDI en archivo). Parte de la v080 de [loquellega/fonoestratonika](https://github.com/loquellega/fonoestratonika). Idea impulsada por Maximiliano Wille.
 
 Artefacto web de la colección **Alchemy of Meaning (Alquimia del Significado)**. Convierte fotografías en una nube de puntos en 3D y la lee con un barrido que genera sonido: luminosidad, bordes, color y posición se traducen en notas, timbres, un bordón continuo y un espectro visible. Puede funcionar solo (Autopilot) como instalación permanente, o tocarse como instrumento con el tacto, un teclado MIDI o desde Isadora y TouchDesigner por OSC.
 
@@ -67,6 +69,20 @@ node puente/puente.js --out 127.0.0.1:1234 --in 9001
 
 Luego abre `http://localhost:8080`. El puente sirve la app y acepta varios destinos, por ejemplo una IP de Tailscale para tocar a distancia. El mapa completo de direcciones, CC y canales está en [`puente/LEEME.md`](puente/LEEME.md).
 
+### Modo instrumento (v081)
+
+Pensado para que un músico, como Maximiliano Wille, toque Fonoestratonika en una función. Inspirado en el Easy/Morph, el arpegiador y la tabla de controladores de FM8. Son dos ventanas nuevas en el dock:
+
+**Instrumento — morph.** Un pad XY con cuatro esquinas. Cada esquina guarda un sonido: la voz del bordón, densidad, tempo, misterio, brillo, ruido de bordes, reverb, nube y clavos. El punto los mezcla. «Esquinas sugeridas» crea cuatro variantes del sonido actual (base, corto, ruido y metal) y los botones A–D guardan el sonido actual en una esquina. X e Y responden a los CC 18 y 19, a MIDI learn y a OSC (`/fono/mx`, `/fono/my`, `/fono/corner 0–3`, `/fono/morph 1/0`).
+
+**Instrumento — patrón.**
+- **El teclado manda:** abajo del corte (o en todo el teclado si no está en «dividido») tocas un acorde y el generador improvisa o arpegia sobre esas notas en lugar de la armonía de la foto. Sin teclas, espera, como un arpegiador. *Hold* deja sonar el acorde al soltar, *key sync* reinicia el patrón con cada acorde nuevo y «también al bordón» manda el acorde al bordón.
+- **Patrón:** de 8 a 32 pasos en 1/8 o 1/16, con filas de paso, acento, nota (1–4 del acorde, o «·» para que decida la foto), octava (−2 a +2) y transposición (0–11). Clic suma; shift o clic derecho resta. «Azar», «desde la foto» y «vaciar». El timbre, el paneo y la luz siguen saliendo de la foto.
+- **Tempo fijo:** de 30 a 200 bpm. Abajo de 30 se usa el tempo de la foto. Con 1/16, el reloj MIDI de entrada y salida va a 6 pulsos por paso.
+- OSC: `/fono/harm`, `/fono/hold`, `/fono/hnote nota vel` (vel 0 suelta), `/fono/hclear`, `/fono/pat`, `/fono/patLen`, `/fono/bpmFix`.
+
+**Tabla MIDI y set.** En **Enlace OSC · MIDI**, «ver tabla completa» muestra cada CC, su parámetro y si es aprendido o por defecto. «Guardar set» descarga un archivo `.json` con el MIDI learn, el modo del teclado, el corte, las esquinas del morph, el patrón y todo el sonido. «Cargar set» lo restaura en otra máquina o el día de la función.
+
 ## Correrlo
 
 Es un solo archivo, sin dependencias ni compilación. Para que la carpeta `fotos/` se cargue automáticamente conviene servirlo por HTTP, con el puente o con:
@@ -83,7 +99,8 @@ y abrir `http://localhost:8000/`. Funciona sin conexión (Inter se carga de Goog
 |---|---|---|
 | ![Inicio](docs/capturas/01-inicio.png)<br>Pantalla de inicio / Start screen | ![Edición](docs/capturas/02-edicion.png)<br>Modo edición / Edit mode | ![HUD mínimo](docs/capturas/03-hud-minimo.png)<br>HUD mínimo (tecla h) / Minimal HUD (key h) |
 | ![Enlace OSC · MIDI](docs/capturas/04-enlace-osc-midi.png)<br>Enlace OSC · MIDI / OSC · MIDI link | ![Bordón y voz](docs/capturas/05-bordon-voz.png)<br>Bordón y su voz / Drone and its voice | ![MIDI learn](docs/capturas/06-midi-learn.png)<br>MIDI learn |
-| ![Clavos](docs/capturas/07-clavos.png)<br>Clavos: un acorde levanta sus puntos / Pins: a chord lifts its points | | |
+| ![Clavos](docs/capturas/07-clavos.png)<br>Clavos: un acorde levanta sus puntos / Pins: a chord lifts its points | ![Modo instrumento](docs/capturas/08-instrumento.png)<br>Modo instrumento (v081) / Instrument mode (v081) | ![Patrón](docs/capturas/09-patron.png)<br>Patrón y armonía desde el teclado / Pattern and keyboard harmony |
+| ![Morph](docs/capturas/10-morph.png)<br>Pad de morph XY / XY morph pad | ![Tabla MIDI](docs/capturas/11-tabla-midi.png)<br>Tabla completa de CC / Full CC table | |
 
 ## Estilo
 
@@ -91,6 +108,7 @@ La interfaz sigue el skill [`alchemy-ui`](skills/alchemy-ui/SKILL.md) (tokens y 
 
 ## Versión
 
+v081: modo instrumento — morph XY, el teclado manda la armonía, patrón tipo arpegiador, tempo fijo, tabla MIDI y set en archivo (a partir de una idea de Maximiliano Wille con FM8).
 v080: clavos (cada nota levanta sus puntos de la nube; idea de Maximiliano Wille).
 v079: teclado MIDI (bordón polifónico, dividido, pedal, pitch bend, aftertouch, MIDI learn) y voz del bordón abierta.
 v078: enlace OSC · MIDI (envía y recibe) y puente OSC.
@@ -162,6 +180,14 @@ node puente/puente.js --out 127.0.0.1:1234 --in 9001
 
 Then open `http://localhost:8080`. The bridge serves the app and accepts several targets, such as a Tailscale IP for remote play. The full address, CC and channel map is in [`puente/LEEME.md`](puente/LEEME.md) (Spanish).
 
+### Instrument mode (v081)
+
+Made so a musician such as Maximiliano Wille can play Fonoestratonika on stage, inspired by FM8's Easy/Morph, arpeggiator and controller table. Two new dock windows:
+
+- **Instrument — morph:** an XY pad mixing four corner sounds (drone voice, density, tempo, mystery, brightness, edge noise, reverb, cloud and pins). "Suggested corners" builds four variants of the current sound; A–D store the current sound in a corner. X/Y on CC 18/19, MIDI learn and OSC (`/fono/mx`, `/fono/my`, `/fono/corner 0–3`, `/fono/morph`).
+- **Instrument — pattern:** *keyboard leads* — below the split (or the whole keyboard outside split mode) you play a chord and the generator improvises or arpeggiates over those notes; with no keys it waits, like an arpeggiator; *hold*, *key sync*, *also to the drone*. *Pattern*: 8–32 steps at 1/8 or 1/16 with step, accent, note (chord tone 1–4 or "·" = the photo decides), octave (−2…+2) and transpose (0–11). *Fixed tempo* 30–200 bpm (below 30 = photo tempo). OSC: `/fono/harm`, `/fono/hold`, `/fono/hnote note vel`, `/fono/hclear`, `/fono/pat`, `/fono/patLen`, `/fono/bpmFix`.
+- **MIDI table and set:** in the OSC · MIDI link window, "full table" lists every CC; "save set" downloads a `.json` with MIDI learn, keyboard mode, split, morph corners, pattern and the whole sound; "load set" restores it.
+
 ### Run it
 
 Single file, no dependencies or build step. To auto-load `fotos/`, serve it over HTTP, with the bridge or with:
@@ -178,6 +204,7 @@ The UI follows the [`alchemy-ui`](skills/alchemy-ui/SKILL.md) skill (reusable to
 
 ### Version
 
+v081: instrument mode — XY morph, keyboard-led harmony, arpeggiator-style pattern, fixed tempo, MIDI table and set file (from an idea by Maximiliano Wille with FM8).
 v080: pins (each note lifts its points in the cloud; idea by Maximiliano Wille).
 v079: MIDI keyboard (polyphonic drone, split, sustain, pitch bend, aftertouch, MIDI learn) and open drone voice.
 v078: OSC · MIDI link (send and receive) and OSC bridge.
