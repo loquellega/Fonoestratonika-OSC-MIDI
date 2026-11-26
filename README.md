@@ -81,6 +81,13 @@ Pensado para que un músico, como Maximiliano Wille, toque Fonoestratonika en un
 - **Tempo fijo:** de 30 a 200 bpm. Abajo de 30 se usa el tempo de la foto. Con 1/16, el reloj MIDI de entrada y salida va a 6 pulsos por paso.
 - OSC: `/fono/harm`, `/fono/hold`, `/fono/hnote nota vel` (vel 0 suelta), `/fono/hclear`, `/fono/pat`, `/fono/patLen`, `/fono/bpmFix`.
 
+**La nube escucha (v082).** El sonido transforma la nube, no solo la enciende:
+- **Reparto «teclado»:** las 88 teclas van de izquierda (grave) a derecha (agudo), como un piano visto de frente. Se suma a los repartos por altura, luz y disperso.
+- **Ejes:** la velocity empuja los clavos hacia el frente (eje Z), la intensidad los eleva mientras suenan (eje Y; deslizador «elevación»), el pitch bend los desvía hacia los lados y el aftertouch los ilumina.
+- **Subestructuras por timbre:** la campana abre anillos, el bambú se desgrana en polvo, el piano queda nítido y el bordón respira al ritmo de su LFO.
+- **Brillo y reverb:** el brillo vuelve los clavos más granulares (más subpuntos) y la reverb los dispersa más lejos.
+- La nube sigue en blanco: la intensidad se expresa en luz, no en color. Se apaga con «la nube escucha» y «subestructuras» en la ventana **Nube**, o por OSC con `/fono/listen` y `/fono/pinSub`.
+
 **Tabla MIDI y set.** En **Enlace OSC · MIDI**, «ver tabla completa» muestra cada CC, su parámetro y si es aprendido o por defecto. «Guardar set» descarga un archivo `.json` con el MIDI learn, el modo del teclado, el corte, las esquinas del morph, el patrón y todo el sonido. «Cargar set» lo restaura en otra máquina o el día de la función.
 
 ## Correrlo
@@ -100,7 +107,7 @@ y abrir `http://localhost:8000/`. Funciona sin conexión (Inter se carga de Goog
 | ![Inicio](docs/capturas/01-inicio.png)<br>Pantalla de inicio / Start screen | ![Edición](docs/capturas/02-edicion.png)<br>Modo edición / Edit mode | ![HUD mínimo](docs/capturas/03-hud-minimo.png)<br>HUD mínimo (tecla h) / Minimal HUD (key h) |
 | ![Enlace OSC · MIDI](docs/capturas/04-enlace-osc-midi.png)<br>Enlace OSC · MIDI / OSC · MIDI link | ![Bordón y voz](docs/capturas/05-bordon-voz.png)<br>Bordón y su voz / Drone and its voice | ![MIDI learn](docs/capturas/06-midi-learn.png)<br>MIDI learn |
 | ![Clavos](docs/capturas/07-clavos.png)<br>Clavos: un acorde levanta sus puntos / Pins: a chord lifts its points | ![Modo instrumento](docs/capturas/08-instrumento.png)<br>Modo instrumento (v081) / Instrument mode (v081) | ![Patrón](docs/capturas/09-patron.png)<br>Patrón y armonía desde el teclado / Pattern and keyboard harmony |
-| ![Morph](docs/capturas/10-morph.png)<br>Pad de morph XY / XY morph pad | ![Tabla MIDI](docs/capturas/11-tabla-midi.png)<br>Tabla completa de CC / Full CC table | |
+| ![Morph](docs/capturas/10-morph.png)<br>Pad de morph XY / XY morph pad | ![Tabla MIDI](docs/capturas/11-tabla-midi.png)<br>Tabla completa de CC / Full CC table | ![La nube escucha](docs/capturas/12-nube-escucha.png)<br>La nube escucha (v082) / The cloud listens (v082) |
 
 ## Estilo
 
@@ -108,6 +115,7 @@ La interfaz sigue el skill [`alchemy-ui`](skills/alchemy-ui/SKILL.md) (tokens y 
 
 ## Versión
 
+v082: la nube escucha — reparto «teclado», velocity en Z, intensidad en Y, pitch bend y aftertouch, subestructuras por timbre, granularidad por brillo y dispersión por reverb.
 v081: modo instrumento — morph XY, el teclado manda la armonía, patrón tipo arpegiador, tempo fijo, tabla MIDI y set en archivo (a partir de una idea de Maximiliano Wille con FM8).
 v080: clavos (cada nota levanta sus puntos de la nube; idea de Maximiliano Wille).
 v079: teclado MIDI (bordón polifónico, dividido, pedal, pitch bend, aftertouch, MIDI learn) y voz del bordón abierta.
@@ -186,6 +194,7 @@ Made so a musician such as Maximiliano Wille can play Fonoestratonika on stage, 
 
 - **Instrument — morph:** an XY pad mixing four corner sounds (drone voice, density, tempo, mystery, brightness, edge noise, reverb, cloud and pins). "Suggested corners" builds four variants of the current sound; A–D store the current sound in a corner. X/Y on CC 18/19, MIDI learn and OSC (`/fono/mx`, `/fono/my`, `/fono/corner 0–3`, `/fono/morph`).
 - **Instrument — pattern:** *keyboard leads* — below the split (or the whole keyboard outside split mode) you play a chord and the generator improvises or arpeggiates over those notes; with no keys it waits, like an arpeggiator; *hold*, *key sync*, *also to the drone*. *Pattern*: 8–32 steps at 1/8 or 1/16 with step, accent, note (chord tone 1–4 or "·" = the photo decides), octave (−2…+2) and transpose (0–11). *Fixed tempo* 30–200 bpm (below 30 = photo tempo). OSC: `/fono/harm`, `/fono/hold`, `/fono/hnote note vel`, `/fono/hclear`, `/fono/pat`, `/fono/patLen`, `/fono/bpmFix`.
+- **The cloud listens (v082):** a "keyboard" pin layout (low notes left, high right); velocity pushes pins forward (Z), intensity lifts them while they sound (Y, "lift" slider), pitch bend shifts them sideways, aftertouch brightens them; bell opens rings, bamboo crumbles into dust, the drone breathes with its LFO; brightness makes pins grainier and reverb spreads them. The cloud stays white. Toggles in the **Cloud** window or `/fono/listen`, `/fono/pinSub`.
 - **MIDI table and set:** in the OSC · MIDI link window, "full table" lists every CC; "save set" downloads a `.json` with MIDI learn, keyboard mode, split, morph corners, pattern and the whole sound; "load set" restores it.
 
 ### Run it
@@ -204,6 +213,7 @@ The UI follows the [`alchemy-ui`](skills/alchemy-ui/SKILL.md) skill (reusable to
 
 ### Version
 
+v082: the cloud listens — keyboard layout, velocity on Z, intensity on Y, pitch bend and aftertouch, per-timbre substructures, grain from brightness and spread from reverb.
 v081: instrument mode — XY morph, keyboard-led harmony, arpeggiator-style pattern, fixed tempo, MIDI table and set file (from an idea by Maximiliano Wille with FM8).
 v080: pins (each note lifts its points in the cloud; idea by Maximiliano Wille).
 v079: MIDI keyboard (polyphonic drone, split, sustain, pitch bend, aftertouch, MIDI learn) and open drone voice.

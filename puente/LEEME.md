@@ -1,4 +1,4 @@
-# Fonoestratonika v081 · enlace OSC · MIDI
+# Fonoestratonika v082 · enlace OSC · MIDI
 
 Así se usa Fonoestratonika como instrumento dentro de otro sistema (Isadora, TouchDesigner, Max, Ableton, un sinte): envía sus notas y datos, y recibe control desde fuera.
 
@@ -75,7 +75,8 @@ Los datos continuos solo se envían cuando cambian.
 | `/fono/note` | timbre 0–2 · nota MIDI · velocidad (0–1 o 0–127) |
 | `/fono/drone` | nota MIDI · amplitud (0 suelta esa nota); hasta 4 a la vez |
 | `/fono/release` | suelta el bordón |
-| `/fono/pins` | 1/0 clavos · `/fono/pinMap` 0 altura, 1 luz, 2 disperso |
+| `/fono/pins` | 1/0 clavos · `/fono/pinMap` 0 altura, 1 luz, 2 disperso, 3 teclado (v082) |
+| `/fono/listen` · `/fono/pinSub` | 1/0 la nube escucha · subestructuras (v082) |
 | `/fono/tick` | avanza un paso (con «seguir reloj externo») |
 | `/fono/harm` · `/fono/hold` · `/fono/pat` · `/fono/morph` | 1/0 (v081: el teclado manda, hold, patrón, morph) |
 | `/fono/hnote` | nota MIDI · velocidad (0 suelta) — nota de armonía (v081) |
@@ -85,7 +86,7 @@ Los datos continuos solo se envían cuando cambian.
 | `/fono/<deslizador>` | valor en sus unidades, p. ej. `/fono/gdens 0.7`, `/fono/speed 30` |
 | `/fono/norm/<deslizador>` | 0–1 mapeado a su rango, p. ej. `/fono/norm/rev 0.5` |
 
-Deslizadores (v081 suma `mx my bpmFix`): `pinH pinTail dCore dSub dSaw dFifth dOct dDetune dCut dRes dBreath dBreathD dAtk dRel pos speed vol gdens gtempo myst gvol pad rev bright noise thr width img oct rest glide range fade lvol density depth size apBpm every` y los de película (`fContrast fGrain`…).
+Deslizadores (v081 suma `mx my bpmFix`; v082 suma `pinLift`): `pinH pinTail dCore dSub dSaw dFifth dOct dDetune dCut dRes dBreath dBreathD dAtk dRel pos speed vol gdens gtempo myst gvol pad rev bright noise thr width img oct rest glide range fade lvol density depth size apBpm every` y los de película (`fContrast fGrain`…).
 
 Con «tonalidad de la imagen» encendido, cada foto nueva vuelve a fijar su tónica y su escala. Apágalo si quieres llevar la tonalidad desde fuera.
 
